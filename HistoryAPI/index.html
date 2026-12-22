@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>History API - Simple Demo</title>
+
+    <script></script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="bg-slate-50 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <header>
+        <h1 class="text-2xl font-semibold">History API Demo</h1>
+        <p class="text-sm text-slate-600">
+          A tiny SPA-style demo using history.pushState / replaceState and
+          popstate. Open the console to see detailed logs.
+        </p>
+      </header>
+
+      <nav class="bg-white p-3 rounded shadow flex gap-3" aria-label="Primary">
+        <!-- Real hrefs so links work without JS; data-link marks them for SPA behavior -->
+        <a href="/" data-link class="px-3 py-1 rounded hover:bg-slate-100"
+          >Home</a
+        >
+        <a href="/about" data-link class="px-3 py-1 rounded hover:bg-slate-100"
+          >About</a
+        >
+        <a href="/users" data-link class="px-3 py-1 rounded hover:bg-slate-100"
+          >Users</a
+        >
+        <a
+          href="/settings"
+          data-link
+          class="px-3 py-1 rounded hover:bg-slate-100"
+          >Settings</a
+        >
+      </nav>
+
+      <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- left: content -->
+        <section class="lg:col-span-2 bg-white p-4 rounded shadow">
+          <div id="view" class="prose"></div>
+          <div class="mt-4 text-xs text-slate-500">
+            Tip: Use the browser back/forward buttons — the demo responds to
+            popstate events.
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
