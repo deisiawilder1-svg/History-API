@@ -6,35 +6,55 @@
 // - reading history.length and history.state
 // - graceful rendering based on location.pathname
 
+// getElementById - Finds an HTML element using its ID.
 const view = document.getElementById("view");
+
+// querySelectorAll - Finds multiple elements matching a CSS selector.
 const links = document.querySelectorAll("a[data-link]");
 const locationDisplay = document.getElementById("location-display");
 const historyLenght = document.getElementById("history-lenght");
 const stateDisplay = document.getElementById("state-display");
 
+// btnGoAbout: Navigate to the About page.
 const btnGoAbout = document.getElementById("btn-go-about");
+
+// - btnReplaceSettings: Replace the current history entry with Settings.
 const btnReplaceSettings = document.getElementById("btn-replace-settings");
+
+// btnBack: Navigate back in history.
 const btnBack = document.getElementById("btn-back");
+
+// btnForward: Navigate forward in history.
 const btnForward = document.getElementById("btn-forward");
 
+// They allow someone using the project to enter a URL path and state information manually.
 const stateInput = document.getElementById("state-input");
 const pathInput = document.getElementById("path-input");
 const btnPushState = document.getElementById("btn-push-state");
 
+// This connects to the button that clears the browser console.
 const btnClearConsole = document.getElementById("clear-console");
 
+// console.log statements are used to output information to the browser's console for debugging and observation purposes.
 console.log(
   "Demo initializing. current location:",
+  // location.pathname - The current URL path
   location.pathname,
   location.search,
   location.hash,
 );
+
+// history.length - Number of entries in the browser's session history
 console.log("Initial history.length:", history.lenght);
+
+// history.state - The state object associated with the current history entry
 console.log("Initial history.state", history.state);
 
 // ROUTES: map path to render function/content
 const routes = {
   "/": () => "<h2>Home</h2><p>Welcome — this is the home view.</p>",
+
+  // When the application needs to display the About page, it can call that function.
   "/about": () =>
     "<h2>About</h2><p>We are demonstrating the History API (pushState/replaceState/popstate).</p>",
   "/users": () =>
