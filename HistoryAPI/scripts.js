@@ -127,3 +127,65 @@ document.addEventListener("click", (ev) => {
     false,
   );
 });
+
+// Popstate: fired when user presses back/forward or when history.back()/forward() moves
+window.addEventListener("popstate", (ev) => {
+  console.log("[popstate] event fired. event.state =", ev.state);
+  // ev.state is the state object passed to pushState/replaceState (or null)
+  render();
+});
+
+// Programmatic buttons
+btnGoAbout.addEventListener("click", () => {
+  console.log("[btnGoabout] push to /about");
+  navigate(
+    "/about",
+    {
+      from: "button-go-about",
+    },
+    false,
+  );
+});
+
+btnReplaceSettings.addEventListener("click", () => {
+  console.log("[btnReplaceSettings] replace to /settings");
+  navigate("/settings", { replaced: true }, true);
+});
+
+btnBack.addEventListener("click", () => {
+  console.log("[btnBack] history.back() called");
+  history.back();
+});
+
+btnForward.addEventListener("click", () => {
+  console.log("[btnForward] history.forward() called");
+  history.forward();
+});
+
+btnPushState.addEventListener("click", () => {
+  const path = pathInput.value.trim() || "/";
+  const s = stateInput.value.trim() || null;
+  console.log("[btnPushState] pushing", path, "with state:", s);
+});
+
+// Clear console logs quickly (for convenience while learning)
+btnClearConsole.addEventListener("click", () => {
+  console.clear();
+  console.log("Console cleared by user.");
+});
+
+// Initialize view based on current location when loading the page
+render();
+
+// Extra: demonstrate replaceState on load to attach an initial state (optional)
+if (!history.state) {
+  console.log(
+    "[init] attaching initial replaceState to record start timestamp",
+  );
+  history.replaceState(
+    { _demoState: "initial", createAt: Date.now() },
+    "",
+    location.pathname,
+  );
+  render();
+}
